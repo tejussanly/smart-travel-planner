@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="badge">🌍 Plan · Budget · Explore</span>
+    <h1>Smart Travel Planner</h1>
+    <p>Search destinations, manage travel plans, calculate expenses and organise your trips, all in one place.</p>
+    <a href="#booking" class="hero-btn">Book a trip →</a>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="#strings">🔤 Strings</a>
+  <a href="#arrays">📋 Arrays</a>
+  <a href="#functions">🧮 Calculations</a>
+  <a href="#validation">✅ Validation</a>
+  <a href="#booking">📝 Booking</a>
+  <a href="#objects">🗺️ Destinations</a>
+</nav>
+
+<main>
+
+<!-- ================= STRING MANIPULATION (1–6) ================= -->
+<section id="strings">
+  <h2><span>🔤</span> String Manipulation</h2>
+  <div class="grid">
+
+    <div class="task">
+      <h3>1. Reverse a destination name</h3>
+      <input type="text" id="reverseInput" placeholder="e.g. Barcelona">
+      <button onclick="reverseDestination()">Reverse</button>
+      <p class="output" id="out1"></p>
+    </div>
+
+    <div class="task">
+      <h3>2. First &amp; last three characters</h3>
+      <input type="text" id="extractInput" placeholder="e.g. Amsterdam">
+      <button onclick="firstAndLastThree()">Extract</button>
+      <p class="output" id="out2"></p>
+    </div>
+
+    <div class="task">
+      <h3>3. Longest word in a description</h3>
+      <textarea id="longestInput" placeholder="e.g. Explore the breathtaking mountains of Switzerland"></textarea>
+      <button onclick="findLongestWord()">Find longest word</button>
+      <p class="output" id="out3"></p>
+    </div>
+
+    <div class="task">
+      <h3>4. Convert to Title Case</h3>
+      <textarea id="titleInput" placeholder="e.g. a relaxing week on the greek islands"></textarea>
+      <button onclick="convertToTitleCase()">Convert</button>
+      <p class="output" id="out4"></p>
+    </div>
+
+    <div class="task">
+      <h3>5. Replace a destination in a sentence</h3>
+      <textarea id="sentenceInput" placeholder="e.g. Next summer we will travel to Paris."></textarea>
+      <input type="text" id="oldDestination" placeholder="Destination to replace (e.g. Paris)">
+      <input type="text" id="newDestination" placeholder="New destination (e.g. Rome)">
+      <button onclick="replaceDestination()">Replace</button>
+      <p class="output" id="out5"></p>
+    </div>
+
+    <div class="task">
+      <h3>6. Count vowels in a description</h3>
+      <textarea id="vowelInput" placeholder="e.g. Sunny beaches and ancient ruins"></textarea>
+      <button onclick="countVowels()">Count vowels</button>
+      <p class="output" id="out6"></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ARRAYS (7–14) ================= -->
+<section id="arrays">
+  <h2><span>📋</span> Arrays and Array Methods</h2>
+  <div class="grid">
+
+    <div class="task">
+      <h3>7. Enter five destinations</h3>
+      <input type="text" class="destInput" placeholder="Destination 1">
+      <input type="text" class="destInput" placeholder="Destination 2">
+      <input type="text" class="destInput" placeholder="Destination 3">
+      <input type="text" class="destInput" placeholder="Destination 4">
+      <input type="text" class="destInput" placeholder="Destination 5">
+      <button onclick="storeDestinations()">Store in array</button>
+      <p class="output" id="out7"></p>
+    </div>
+
+    <div class="task">
+      <h3>8. Display the third destination</h3>
+      <p class="hint">Uses the array from Task 7.</p>
+      <button onclick="showThirdDestination()">Show 3rd destination</button>
+      <p class="output" id="out8"></p>
+    </div>
+
+    <div class="task">
+      <h3>9. Final destination (popup input)</h3>
+      <p class="hint">Popups will ask you for destinations to build a new array.</p>
+      <button onclick="popupDestinations()">Open popups</button>
+      <p class="output" id="out9"></p>
+    </div>
+
+    <div class="task">
+      <h3>10. Search for a destination</h3>
+      <p class="hint">Searches the array from Task 7.</p>
+      <input type="text" id="searchInput" placeholder="e.g. Rome">
+      <button onclick="searchDestination()">Search</button>
+      <p class="output" id="out10"></p>
+    </div>
+
+    <div class="task">
+      <h3>11. Convert expenses from euros (map)</h3>
+      <input type="text" id="euroInput" placeholder="Expenses in € separated by commas: 120, 300, 45.5">
+      <input type="number" id="rateInput" placeholder="Conversion multiplier (e.g. 1.08)" step="any">
+      <button onclick="convertExpenses()">Convert</button>
+      <p class="output" id="out11"></p>
+    </div>
+
+    <div class="task">
+      <h3>12. Sort prices (descending)</h3>
+      <input type="text" id="pricesInput" placeholder="Prices separated by commas: 450, 1200, 800">
+      <button onclick="sortPricesDescending()">Sort</button>
+      <p class="output" id="out12"></p>
+    </div>
+
+    <div class="task">
+      <h3>13. Replace a destination in the itinerary (splice)</h3>
+      <p class="output" id="itineraryDisplay13"></p>
+      <input type="number" id="replaceIndex" placeholder="Index to replace (0 = first)" min="0">
+      <input type="text" id="replaceWith" placeholder="New destination">
+      <button onclick="replaceInItinerary()">Replace</button>
+      <p class="output" id="out13"></p>
+    </div>
+
+    <div class="task">
+      <h3>14. Remove and insert at the same time (splice)</h3>
+      <p class="output" id="itineraryDisplay14"></p>
+      <input type="number" id="spliceIndex" placeholder="Start index (0 = first)" min="0">
+      <input type="number" id="removeCount" placeholder="How many to remove" min="0">
+      <input type="text" id="insertItems" placeholder="Destinations to insert, comma separated">
+      <button onclick="removeAndInsert()">Remove &amp; insert</button>
+      <p class="output" id="out14"></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FUNCTIONS (15–19) ================= -->
+<section id="functions">
+  <h2><span>🧮</span> Functions and Calculations</h2>
+  <div class="grid">
+
+    <div class="task">
+      <h3>15. Travel expense calculator</h3>
+      <input type="number" id="calcA" placeholder="First amount (€)" step="any">
+      <input type="number" id="calcB" placeholder="Second amount (€)" step="any">
+      <div class="btn-row">
+        <button onclick="calculate('+')">+</button>
+        <button onclick="calculate('-')">−</button>
+        <button onclick="calculate('*')">×</button>
+        <button onclick="calculate('/')">÷</button>
+      </div>
+      <p class="output" id="out15"></p>
+    </div>
+
+    <div class="task">
+      <h3>16. Total travel cost</h3>
+      <input type="number" id="transportCost" placeholder="Transport (€)" step="any">
+      <input type="number" id="accommodationCost" placeholder="Accommodation (€)" step="any">
+      <input type="number" id="foodCost" placeholder="Food (€)" step="any">
+      <button onclick="showTotalCost()">Calculate total</button>
+      <p class="output" id="out16"></p>
+    </div>
+
+    <div class="task">
+      <h3>17. Average daily expense</h3>
+      <input type="number" id="avgTotal" placeholder="Total trip cost (€)" step="any">
+      <input type="number" id="avgDays" placeholder="Number of days" min="1">
+      <button onclick="showAverageDaily()">Calculate average</button>
+      <p class="output" id="out17"></p>
+    </div>
+
+    <div class="task">
+      <h3>18. Most expensive destination</h3>
+      <div class="pair"><input type="text" id="name1" placeholder="Destination 1"><input type="number" id="price1" placeholder="Price €" step="any"></div>
+      <div class="pair"><input type="text" id="name2" placeholder="Destination 2"><input type="number" id="price2" placeholder="Price €" step="any"></div>
+      <div class="pair"><input type="text" id="name3" placeholder="Destination 3"><input type="number" id="price3" placeholder="Price €" step="any"></div>
+      <button onclick="showMostExpensive()">Find most expensive</button>
+      <p class="output" id="out18"></p>
+    </div>
+
+    <div class="task">
+      <h3>19. Number of travel days</h3>
+      <label>Start date <input type="date" id="daysStart"></label>
+      <label>End date <input type="date" id="daysEnd"></label>
+      <button onclick="showTravelDays()">Calculate days</button>
+      <p class="output" id="out19"></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= INPUT & VALIDATION (20–23) ================= -->
+<section id="validation">
+  <h2><span>✅</span> Input and Validation</h2>
+  <div class="grid">
+
+    <div class="task">
+      <h3>20. Booking reference (exactly 8 characters)</h3>
+      <button onclick="askBookingReference()">Enter booking reference</button>
+      <p class="output" id="out20"></p>
+    </div>
+
+    <div class="task">
+      <h3>21. Two popup values</h3>
+      <p class="hint">Numbers → arithmetic. Text → joined together.</p>
+      <button onclick="twoPopupValues()">Enter two values</button>
+      <p class="output" id="out21"></p>
+    </div>
+
+    <div class="task">
+      <h3>22. Validate travel budget</h3>
+      <input type="text" id="budgetCheck" placeholder="e.g. 1500">
+      <button onclick="checkBudget()">Validate</button>
+      <p class="output" id="out22"></p>
+    </div>
+
+    <div class="task">
+      <h3>23. Departure before return</h3>
+      <label>Departure <input type="date" id="checkDeparture"></label>
+      <label>Return <input type="date" id="checkReturn"></label>
+      <button onclick="checkDates()">Validate</button>
+      <p class="output" id="out23"></p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= FORM & TABLE (24–26) ================= -->
+<section id="booking">
+  <h2><span>📝</span> Travel Booking Form</h2>
+  <div class="task wide">
+    <h3>24. Book a trip</h3>
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <div class="form-grid">
+        <label>Traveller name <input type="text" id="bName"></label>
+        <label>Email <input type="text" id="bEmail"></label>
+        <label>Destination <input type="text" id="bDestination"></label>
+        <label>Departure date <input type="date" id="bDeparture"></label>
+        <label>Return date <input type="date" id="bReturn"></label>
+        <label>Budget (€) <input type="text" id="bBudget"></label>
+      </div>
+      <div id="formErrors" class="errors"></div>
+      <div class="btn-row">
+        <button type="submit">Submit booking</button>
+        <button type="button" class="secondary" onclick="resetBookings()">26. Reset</button>
+      </div>
+    </form>
+
+    <h3>25. Submitted bookings</h3>
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Traveller</th><th>Email</th><th>Destination</th>
+          <th>Departure</th><th>Return</th><th>Budget (€)</th>
+        </tr>
+      </thead>
+      <tbody id="bookingTableBody">
+        <tr class="empty-row"><td colspan="7">No bookings yet.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJECTS, TIME & EVENTS (27–30) ================= -->
+<section id="objects">
+  <h2><span>🗺️</span> Objects, Time and Events</h2>
+  <div class="grid">
+
+    <div class="task">
+      <h3>27. Traveller profile (object)</h3>
+      <div id="travellerDisplay" class="output"></div>
+      <input type="text" id="newPreferred" placeholder="New preferred destination">
+      <button onclick="updatePreferredDestination()">Update destination</button>
+    </div>
+
+    <div class="task">
+      <h3>29. Travel preparation countdown</h3>
+      <label>Departure date &amp; time <input type="datetime-local" id="countdownDate"></label>
+      <button onclick="startCountdown()">Start timer</button>
+      <div class="countdown">
+        <div><span id="cdDays">0</span><small>Days</small></div>
+        <div><span id="cdHours">0</span><small>Hours</small></div>
+        <div><span id="cdMinutes">0</span><small>Minutes</small></div>
+        <div><span id="cdSeconds">0</span><small>Seconds</small></div>
+      </div>
+      <p class="output" id="out29"></p>
+    </div>
+
+  </div>
+
+  <h3 class="center">28 &amp; 30. Destination cards (hover over them)</h3>
+  <div id="cardContainer" class="cards"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>✈️ Smart Travel Planner</p>
+  <small>Web Technologies Practical Examination 2026/2027</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
