@@ -1,0 +1,632 @@
+/* ===== Smart Travel Planner – style.css ===== */
+
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --accent: #f59e0b;
+  --dark: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --error: #dc2626;
+  --success: #059669;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  color: var(--dark);
+}
+
+/* ===== Hero ===== */
+.hero {
+  background:
+    linear-gradient(120deg, rgba(15, 23, 42, 0.85), rgba(15, 118, 110, 0.75)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80") center / cover;
+  color: white;
+  text-align: center;
+  padding: 110px 20px 120px;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  margin: 18px 0 10px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--accent);
+  color: var(--dark);
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.hero-btn:hover {
+  transform: translateY(-3px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-btn.ghost {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+/* ===== Navigation ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px max(4vw, 16px);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.logo {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--dark);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===== Layout ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+section {
+  padding-top: 30px;
+  margin-bottom: 30px;
+  scroll-margin-top: 60px;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  margin: 0 0 4px;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+}
+
+.spaced {
+  margin-top: 26px !important;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#destinations .grid.two {
+  margin-top: 30px;
+}
+
+.grid.four {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+/* ===== Itinerary chips ===== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.chip {
+  background: #ccfbf1;
+  color: var(--primary-dark);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== Task cards ===== */
+.task {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.task:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+}
+
+.task h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+/* ===== Form controls ===== */
+input,
+textarea {
+  width: 100%;
+  padding: 11px 13px;
+  margin: 5px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 6px 0;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  margin-top: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button.secondary {
+  background: #e2e8f0;
+  color: var(--dark);
+}
+
+button.secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-row button {
+  flex: 1;
+}
+
+.pair {
+  display: flex;
+  gap: 8px;
+}
+
+/* ===== Output boxes ===== */
+.output {
+  background: #f0fdfa;
+  border-left: 4px solid var(--primary);
+  padding: 10px 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  white-space: pre-line;
+  font-size: 0.95rem;
+}
+
+.output:empty {
+  display: none;
+}
+
+.output.error {
+  background: #fef2f2;
+  border-left-color: var(--error);
+  color: var(--error);
+}
+
+.output.success {
+  background: #ecfdf5;
+  border-left-color: var(--success);
+  color: var(--success);
+}
+
+/* ===== Booking form & table ===== */
+.wide {
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.form-grid label input {
+  margin-top: 6px;
+}
+
+.errors {
+  color: var(--error);
+  margin-top: 10px;
+  white-space: pre-line;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+th {
+  background: var(--dark);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+tbody tr:hover {
+  background: #f0fdfa;
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+/* ===== Countdown ===== */
+.countdown {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.countdown div {
+  flex: 1;
+  background: linear-gradient(135deg, var(--dark), var(--primary));
+  color: white;
+  text-align: center;
+  padding: 12px 4px;
+  border-radius: 12px;
+}
+
+.countdown span {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.countdown small {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* ===== Destination cards (Tasks 28 & 30) ===== */
+.center {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 300px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.card .icon {
+  font-size: 3.2rem;
+}
+
+.card h3 {
+  color: inherit;
+  margin: 10px 0 4px;
+}
+
+.card .country {
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 0;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.nights {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card .price {
+  display: inline-block;
+  font-weight: 700;
+  background: var(--accent);
+  color: var(--dark);
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+/* ===== Highlight, booking lookup & profile ===== */
+.task.highlight {
+  background: linear-gradient(135deg, #f0fdfa, #ffffff);
+  border-color: #99f6e4;
+}
+
+.task.retrieve {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--dark);
+  color: #cbd5e1;
+}
+
+.task.retrieve h3 {
+  color: white;
+}
+
+.task.retrieve .hint {
+  color: #94a3b8;
+}
+
+.task.retrieve button {
+  background: var(--accent);
+  color: var(--dark);
+  margin-top: 0;
+}
+
+.task.profile {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.6rem;
+}
+
+.profile-body {
+  flex: 1;
+  min-width: 260px;
+}
+
+.profile-info {
+  white-space: pre-line;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.inline-form button {
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--dark);
+  color: #cbd5e1;
+  padding: 40px max(5vw, 16px) 20px;
+  margin-top: 40px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  margin: 0 0 4px;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.copyright {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  color: #64748b;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  .hero {
+    padding: 70px 16px 80px;
+  }
+
+  .grid,
+  .grid.two {
+    grid-template-columns: 1fr;
+  }
+
+  .pair,
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navbar {
+    justify-content: center;
+  }
+}
